@@ -1,7 +1,7 @@
 {
   "name": "Akashi Game Portal",
   "short_name": "Akashi Games",
-  "description": "Akashi Game Portal — 自作ブラウザゲームのシンプルなリンク集。",
+  "description": "Akashi Game Portal — その名の通り。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
