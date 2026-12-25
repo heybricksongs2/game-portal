@@ -1,12 +1,12 @@
 {
   "name": "Game Portal",
   "short_name": "Games",
-  "description": "自作ブラウザゲームをまとめたスマホ対応ゲームポータル。",
+  "description": "自作ブラウザゲームのシンプルなリンク集。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e4f1ec",
-  "theme_color": "#2d8a7b",
+  "background_color": "#fafafa",
+  "theme_color": "#fafafa",
   "icons": [
     {
       "src": "./assets/icon.svg",
