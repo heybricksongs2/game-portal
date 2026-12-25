@@ -1,0 +1,319 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="細菌撲滅 アニメーションサムネイル">
+  <defs>
+    <linearGradient id="capR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff9aa2"/>
+      <stop offset="100%" stop-color="#d6454e"/>
+    </linearGradient>
+    <linearGradient id="capB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8cc9ff"/>
+      <stop offset="100%" stop-color="#1d61a8"/>
+    </linearGradient>
+    <style>
+      .capsule,
+      .v-red,
+      .v-yellow,
+      .v-blue,
+      .sh-red,
+      .sh-yellow,
+      .sh-blue,
+      .eyes-red,
+      .eyes-yellow,
+      .eyes-blue,
+      .pupil-red,
+      .pupil-yellow,
+      .pupil-blue,
+      .mouth-blue,
+      .sweat-red,
+      .sweat-blue,
+      .spark-1,
+      .spark-2 {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      /* カプセル: 3.6s 周期で左右移動・回転・接近 */
+      .capsule {
+        animation: capsule-play 3.6s cubic-bezier(0.42, 0, 0.28, 1) infinite;
+      }
+
+      @keyframes capsule-play {
+        0%, 100% {
+          transform: translate(0px, -4px) rotate(-12deg);
+        }
+        16% {
+          transform: translate(-38px, -8px) rotate(-12deg);
+        }
+        28% {
+          transform: translate(-38px, 0px) rotate(78deg);
+        }
+        44% {
+          transform: translate(-20px, 5px) rotate(78deg);
+        }
+        56% {
+          transform: translate(10px, -6px) rotate(168deg);
+        }
+        70% {
+          transform: translate(42px, -4px) rotate(168deg);
+        }
+        82% {
+          transform: translate(42px, 3px) rotate(258deg);
+        }
+        93% {
+          transform: translate(12px, -8px) rotate(348deg);
+        }
+      }
+
+      /* きらめき */
+      .spark-1 { animation: spark-pop 3.6s ease-out infinite; }
+      .spark-2 { animation: spark-pop 3.6s ease-out -1.8s infinite; }
+
+      @keyframes spark-pop {
+        0%, 22%, 44%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+        28% { opacity: 0.95; transform: scale(1.15) rotate(25deg); }
+        38% { opacity: 0; transform: scale(0.5) rotate(55deg); }
+      }
+
+      /* 赤ウイルス: カプセルが左に寄せた段階(16%〜45%)で早めに怯える・口はニコニコのまま */
+      .v-red { animation: red-react 3.6s ease-in-out infinite; }
+      .sh-red { animation: sh-red-react 3.6s ease-in-out infinite; }
+      .sweat-red { animation: sweat-red-pop 3.6s ease-out infinite; }
+
+      @keyframes red-react {
+        0%, 100% { transform: translate(0px, 0px) scale(1.02, 0.98); }
+        6% { transform: translate(0px, -8px) scale(0.95, 1.07); }
+        12% { transform: translate(0px, 0px) scale(1.03, 0.96); }
+        /* カプセルが寄り始めた瞬間から早めに怯えて小刻みに震える */
+        16% { transform: translate(-1.5px, 2px) scale(1.05, 0.93); }
+        20% { transform: translate(1.6px, 2.8px) scale(1.06, 0.92); }
+        24% { transform: translate(-1.7px, 3px) scale(1.07, 0.91); }
+        28% { transform: translate(1.6px, 3px) scale(1.07, 0.91); }
+        32% { transform: translate(-1.7px, 3px) scale(1.07, 0.91); }
+        36% { transform: translate(1.6px, 3px) scale(1.07, 0.91); }
+        40% { transform: translate(-1.4px, 2.5px) scale(1.06, 0.92); }
+        45% { transform: translate(1px, 1.2px) scale(1.03, 0.96); }
+        /* 離れて元気に弾む */
+        58% { transform: translate(0px, -9px) scale(0.95, 1.07); }
+        70% { transform: translate(0px, 0px) scale(1.03, 0.96); }
+        82% { transform: translate(0px, -9px) scale(0.95, 1.07); }
+        93% { transform: translate(0px, 0px) scale(1.02, 0.98); }
+      }
+      @keyframes sh-red-react {
+        0%, 100% { transform: scaleX(1.02); opacity: 0.16; }
+        6%, 58%, 82% { transform: scaleX(0.76); opacity: 0.08; }
+        12%, 70%, 93% { transform: scaleX(1.04); opacity: 0.16; }
+        16%, 43% { transform: scaleX(1.12); opacity: 0.2; }
+      }
+      @keyframes sweat-red-pop {
+        0%, 13%, 47%, 100% { opacity: 0; transform: translate(0px, -2px) scale(0.6); }
+        19% { opacity: 0.95; transform: translate(0px, 0px) scale(1.05); }
+        36% { opacity: 0.95; transform: translate(-1px, 4px) scale(1); }
+        44% { opacity: 0; transform: translate(-1.5px, 7px) scale(0.7); }
+      }
+
+      /* 黄ウイルス: マイペースにきょろきょろ＆弾む */
+      .v-yellow { animation: hop-yellow 1.8s ease-in-out infinite; }
+      .sh-yellow { animation: shadow-yellow 1.8s ease-in-out infinite; }
+      @keyframes hop-yellow {
+        0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1.03, 0.96); }
+        25% { transform: translateY(-10px) rotate(0deg) scale(0.95, 1.07); }
+        50% { transform: translateY(0px) rotate(5deg) scale(1.04, 0.95); }
+        75% { transform: translateY(-7px) rotate(0deg) scale(0.97, 1.04); }
+      }
+      @keyframes shadow-yellow {
+        0%, 50%, 100% { transform: scaleX(1.05); opacity: 0.16; }
+        25%, 75% { transform: scaleX(0.76); opacity: 0.08; }
+      }
+
+      /* 青ウイルス: カプセル接近(66%〜90%)で少し怯えて縮み小刻みに震える */
+      .v-blue { animation: blue-react 3.6s ease-in-out infinite; }
+      .sh-blue { animation: sh-blue-react 3.6s ease-in-out infinite; }
+      .mouth-blue { animation: mouth-blue-react 3.6s ease-in-out infinite; }
+      .sweat-blue { animation: sweat-blue-pop 3.6s ease-out infinite; }
+
+      @keyframes blue-react {
+        0%, 100% { transform: translate(0px, 0px) scale(1.02, 0.97); }
+        14% { transform: translate(0px, -8px) scale(0.96, 1.05) rotate(-4deg); }
+        28% { transform: translate(0px, 0px) scale(1.03, 0.96); }
+        42% { transform: translate(0px, -7px) scale(0.96, 1.05) rotate(4deg); }
+        56% { transform: translate(0px, 0px) scale(1.02, 0.97); }
+        /* カプセルが近づいて怯える */
+        68% { transform: translate(1.4px, 2px) scale(1.05, 0.93); }
+        72% { transform: translate(-1.6px, 3px) scale(1.06, 0.92); }
+        76% { transform: translate(1.7px, 3px) scale(1.07, 0.91); }
+        80% { transform: translate(-1.6px, 3px) scale(1.07, 0.91); }
+        84% { transform: translate(1.4px, 2.5px) scale(1.05, 0.93); }
+        89% { transform: translate(-0.8px, 1px) scale(1.03, 0.96); }
+      }
+      @keyframes sh-blue-react {
+        0%, 100% { transform: scaleX(1.03); opacity: 0.16; }
+        14%, 42% { transform: scaleX(0.79); opacity: 0.09; }
+        28%, 56% { transform: scaleX(1.05); opacity: 0.16; }
+        68%, 85% { transform: scaleX(1.12); opacity: 0.2; }
+      }
+      @keyframes mouth-blue-react {
+        0%, 64%, 92%, 100% { transform: scaleX(1); }
+        70%, 86% { transform: scaleX(0.62) translateY(0.8px); }
+      }
+      @keyframes sweat-blue-pop {
+        0%, 65%, 92%, 100% { opacity: 0; transform: translate(0px, -2px) scale(0.6); }
+        71% { opacity: 0.95; transform: translate(0px, 0px) scale(1.05); }
+        83% { opacity: 0.95; transform: translate(1px, 4px) scale(1); }
+        89% { opacity: 0; transform: translate(1.5px, 7px) scale(0.7); }
+      }
+
+      /* 瞳(黄色)がカプセルの座標を 3.6s 同期で追従 */
+      .pupil-red { animation: track-red 3.6s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
+      .pupil-yellow { animation: track-yellow 3.6s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
+      .pupil-blue { animation: track-blue 3.6s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
+
+      @keyframes track-red {
+        0%, 100% { transform: translate(1.6px, -1.5px); }
+        16% { transform: translate(0.9px, -2.0px); }
+        28% { transform: translate(0.8px, -2.1px); }
+        44% { transform: translate(1.2px, -1.9px); }
+        56% { transform: translate(1.9px, -1.5px); }
+        70% { transform: translate(2.4px, -1.0px); }
+        82% { transform: translate(2.4px, -0.8px); }
+        93% { transform: translate(1.9px, -1.4px); }
+      }
+      @keyframes track-yellow {
+        0%, 100% { transform: translate(0px, -2.0px); }
+        16% { transform: translate(-1.5px, -1.8px); }
+        28% { transform: translate(-1.5px, -1.8px); }
+        44% { transform: translate(-0.8px, -2.0px); }
+        56% { transform: translate(0.4px, -2.0px); }
+        70% { transform: translate(1.6px, -1.7px); }
+        82% { transform: translate(1.6px, -1.7px); }
+        93% { transform: translate(0.5px, -2.0px); }
+      }
+      @keyframes track-blue {
+        0%, 100% { transform: translate(-1.6px, -1.5px); }
+        16% { transform: translate(-2.4px, -1.0px); }
+        28% { transform: translate(-2.4px, -1.0px); }
+        44% { transform: translate(-2.1px, -1.3px); }
+        56% { transform: translate(-1.5px, -1.6px); }
+        70% { transform: translate(-0.9px, -2.0px); }
+        82% { transform: translate(-0.9px, -2.1px); }
+        93% { transform: translate(-1.4px, -1.7px); }
+      }
+
+      /* カプセルが遠いときに軽くまばたき */
+      .eyes-red { animation: blink-red 3.6s ease-in-out infinite; }
+      .eyes-yellow { animation: blink-yellow 3.6s ease-in-out infinite; }
+      .eyes-blue { animation: blink-blue 3.6s ease-in-out infinite; }
+
+      @keyframes blink-red {
+        0%, 72%, 78%, 100% { transform: scaleY(1); }
+        75% { transform: scaleY(0.14); }
+      }
+      @keyframes blink-yellow {
+        0%, 50%, 56%, 100% { transform: scaleY(1); }
+        53% { transform: scaleY(0.14); }
+      }
+      @keyframes blink-blue {
+        0%, 22%, 28%, 100% { transform: scaleY(1); }
+        25% { transform: scaleY(0.14); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .capsule, .v-red, .v-yellow, .v-blue,
+        .sh-red, .sh-yellow, .sh-blue,
+        .eyes-red, .eyes-yellow, .eyes-blue,
+        .pupil-red, .pupil-yellow, .pupil-blue,
+        .mouth-blue,
+        .sweat-red, .sweat-blue,
+        .spark-1, .spark-2 {
+          animation: none !important;
+        }
+        .capsule { transform: rotate(-12deg); }
+      }
+    </style>
+  </defs>
+
+  <!-- Ground shadows -->
+  <g transform="translate(88 176)">
+    <ellipse class="sh-red" cx="0" cy="0" rx="22" ry="4.5" fill="#17151a" opacity="0.16"/>
+  </g>
+  <g transform="translate(160 179)">
+    <ellipse class="sh-yellow" cx="0" cy="0" rx="21" ry="4.5" fill="#17151a" opacity="0.16"/>
+  </g>
+  <g transform="translate(232 176)">
+    <ellipse class="sh-blue" cx="0" cy="0" rx="21" ry="4.5" fill="#17151a" opacity="0.16"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g transform="translate(76 58)">
+    <path class="spark-1" d="M0-9 L2.5-2.5 L9 0 L2.5 2.5 L0 9 L-2.5 2.5 L-9 0 L-2.5-2.5 Z" fill="#f0b937"/>
+  </g>
+  <g transform="translate(248 64)">
+    <path class="spark-2" d="M0-8 L2.2-2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2-2.2 Z" fill="#3f96e8"/>
+  </g>
+
+  <!-- Capsule -->
+  <g transform="translate(160 54)">
+    <g class="capsule">
+      <path d="M-40,0 a19,19 0 0,1 19,-19 h21 v38 h-21 a19,19 0 0,1 -19,-19z" fill="url(#capR)" stroke="#a52e3a" stroke-width="3.6"/>
+      <path d="M0,-19 h21 a19,19 0 0,1 0,38 h-21 z" fill="url(#capB)" stroke="#1b5a9e" stroke-width="3.6"/>
+      <rect x="-26" y="-10" width="17" height="6" rx="3" fill="#fff" fill-opacity="0.72"/>
+      <rect x="7" y="-10" width="17" height="6" rx="3" fill="#fff" fill-opacity="0.62"/>
+    </g>
+  </g>
+
+  <!-- Red virus (ニコニコの口のまま) -->
+  <g transform="translate(88 138)">
+    <g class="v-red">
+      <circle cx="-22" cy="-18" r="8" fill="#e85b66" stroke="#a52e3a" stroke-width="3.5"/>
+      <circle cx="22" cy="-18" r="8" fill="#e85b66" stroke="#a52e3a" stroke-width="3.5"/>
+      <circle cx="-26" cy="10" r="7" fill="#e85b66" stroke="#a52e3a" stroke-width="3.5"/>
+      <circle cx="26" cy="10" r="7" fill="#e85b66" stroke="#a52e3a" stroke-width="3.5"/>
+      <circle cx="0" cy="0" r="28" fill="#e85b66" stroke="#a52e3a" stroke-width="4"/>
+      <g class="eyes-red">
+        <circle cx="-9" cy="-3" r="6" fill="#17151a"/>
+        <circle cx="9" cy="-3" r="6" fill="#17151a"/>
+        <g class="pupil-red">
+          <circle cx="-9" cy="-3" r="2.7" fill="#ffe047"/>
+          <circle cx="9" cy="-3" r="2.7" fill="#ffe047"/>
+        </g>
+      </g>
+      <path d="M-8 10q8 7 16 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- 汗マーク -->
+      <path class="sweat-red" d="M-31 -14 c3.5 5 5.5 8 5.5 11 a5.5 5.5 0 0 1 -11 0 c0 -3 2 -6 5.5 -11z" fill="#7fd3ff" stroke="#1b5a9e" stroke-width="1.8" opacity="0"/>
+    </g>
+  </g>
+
+  <!-- Yellow virus -->
+  <g transform="translate(160 144)">
+    <g class="v-yellow">
+      <polygon points="-16,-14 -26,-34 -5,-22" fill="#f0b937" stroke="#a87408" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="16,-14 26,-34 5,-22" fill="#f0b937" stroke="#a87408" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M-26 6c0-18 11-28 26-28s26 10 26 28c0 14-11 22-26 22s-26-8-26-22z" fill="#f0b937" stroke="#a87408" stroke-width="4"/>
+      <g class="eyes-yellow">
+        <circle cx="-9" cy="-1" r="5.6" fill="#17151a"/>
+        <circle cx="9" cy="-1" r="5.6" fill="#17151a"/>
+        <g class="pupil-yellow">
+          <circle cx="-9" cy="-1" r="2.6" fill="#ffe047"/>
+          <circle cx="9" cy="-1" r="2.6" fill="#ffe047"/>
+        </g>
+      </g>
+      <circle cx="0" cy="11" r="3.6" fill="#a87408"/>
+    </g>
+  </g>
+
+  <!-- Blue virus -->
+  <g transform="translate(232 138)">
+    <g class="v-blue">
+      <path d="M0-30c18 10 27 22 27 36 0 16-11 24-27 24s-27-8-27-24c0-14 9-26 27-36z" fill="#3f96e8" stroke="#1b5a9e" stroke-width="4" stroke-linejoin="round"/>
+      <g class="eyes-blue">
+        <circle cx="-9" cy="4" r="5.6" fill="#17151a"/>
+        <circle cx="9" cy="4" r="5.6" fill="#17151a"/>
+        <g class="pupil-blue">
+          <circle cx="-9" cy="4" r="2.6" fill="#ffe047"/>
+          <circle cx="9" cy="4" r="2.6" fill="#ffe047"/>
+        </g>
+      </g>
+      <path class="mouth-blue" d="M-7 16h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- 汗マーク -->
+      <path class="sweat-blue" d="M29 -14 c3.5 5 5.5 8 5.5 11 a5.5 5.5 0 0 1 -11 0 c0 -3 2 -6 5.5 -11z" fill="#7fd3ff" stroke="#1b5a9e" stroke-width="1.8" opacity="0"/>
+    </g>
+  </g>
+</svg>
