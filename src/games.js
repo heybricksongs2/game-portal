@@ -20,4 +20,16 @@ export const GAMES = Object.freeze([
     tags: Object.freeze(['パズル', 'スマホ対応']),
     updatedAt: '2026-12-24',
   }),
+  Object.freeze({
+    id: 'crash-athletic',
+    title: 'Crash Athletic',
+    description: 'ジャイロ＆タッチ＆フーで挑むスマホ向け鉄骨バランスアクション',
+    url: 'https://heybricksongs2.github.io/crash-athletic/',
+    thumb: './assets/crash-athletic.svg',
+    thumbAnimated: './assets/crash-athletic-anim.svg',
+    ambient: Object.freeze(['217, 72, 59', '244, 197, 66']),
+    author: 'type-N',
+    tags: Object.freeze(['アクション', 'ジャイロ', 'スマホ対応']),
+    updatedAt: '2026-12-26',
+  }),
 ]);
